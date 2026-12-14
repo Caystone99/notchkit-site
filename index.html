@@ -188,9 +188,115 @@
   footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding: 28px 0 40px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .bento .card { display: flex; flex-direction: column; padding: 0; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; }
+  @media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } .s4, .s6 { grid-column: span 2; } .s2, .s3 { grid-column: span 1; } }
+  @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .bento > * { grid-column: span 1 !important; } }
+  .card .head { padding: 22px 24px 0; }
+  .label { display: flex; align-items: center; gap: 8px; color: var(--faint); font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+  .label::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--dot, #fff); }
+  .demo { margin-top: auto; padding: 22px 24px 24px; }
+  .notchy { background: #000; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  button.plain { background: none; border: 0; color: inherit; padding: 0; cursor: pointer; font: inherit; }
+
+  /* Music */
+  .player { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+  .player .cover { width: 64px; height: 64px; border-radius: 12px; background: var(--cover, linear-gradient(135deg, #6a7cff, #232a6b)); transition: background .4s; }
+  .player .title { font-weight: 650; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player .artist { color: var(--faint); font-size: 14px; }
+  .player .bars { display: flex; gap: 2px; align-items: center; height: 18px; float: right; margin-top: -30px; }
+  .player .bars i { width: 2.5px; height: 4px; background: rgba(255,255,255,.75); border-radius: 2px; }
+  .player.playing .bars i { animation: eq .9s ease-in-out infinite; }
+  .player .bars i:nth-child(2) { animation-delay: -.45s; } .player .bars i:nth-child(3) { animation-delay: -.2s; } .player .bars i:nth-child(4) { animation-delay: -.7s; } .player .bars i:nth-child(5) { animation-delay: -.35s; }
+  .seek { display: grid; grid-template-columns: 36px 1fr 36px; gap: 10px; align-items: center; margin: 16px 0 10px; color: var(--faint); font: 12px ui-monospace, "SF Mono", Menlo, monospace; }
+  .seek span:last-child { text-align: right; }
+  .seek .track { height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+  .seek .fill { height: 100%; width: 30%; background: #fff; border-radius: 3px; }
+  .controls { display: flex; justify-content: center; gap: 34px; align-items: center; }
+  .controls svg { width: 22px; height: 22px; fill: #fff; display: block; }
+  .controls .play svg { width: 26px; height: 26px; }
+
+  /* Calendar */
+  .meeting { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .meeting b { display: block; font-size: 15px; }
+  .meeting small { color: var(--faint); font-size: 13px; }
+  .meeting .cd { color: var(--orange); font-variant-numeric: tabular-nums; }
+  .join { background: var(--green); color: #000; border: 0; border-radius: 999px; padding: 6px 14px; font: 650 13px -apple-system, sans-serif; cursor: pointer; }
+  .later { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
+  .later div { display: flex; gap: 10px; align-items: center; }
+  .later i { width: 3px; height: 14px; border-radius: 2px; background: var(--c); }
+  .later span { color: var(--faint); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  /* Pets */
+  .petbox { position: relative; height: 110px; padding: 0; overflow: hidden; cursor: crosshair; }
+  .petbox canvas { position: absolute; bottom: 14px; image-rendering: pixelated; }
+  .petbox .z { position: absolute; color: var(--faint); font: 600 12px ui-monospace, monospace; opacity: 0; transition: opacity .4s; }
+  .petbox.sleeping .z { opacity: 1; animation: zz 2s ease-in-out infinite; }
+  @keyframes zz { 50% { transform: translateY(-5px); } }
+  .seg { display: inline-flex; background: rgba(255,255,255,.07); border-radius: 999px; padding: 3px; margin-top: 12px; }
+  .seg button { background: none; border: 0; color: var(--muted); font: 600 13px -apple-system, sans-serif; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: #fff; color: #000; }
+
+  /* Daily card */
+  .daily blockquote { margin: 14px 0 0; font: 600 clamp(17px, 2vw, 20px)/1.4 "New York", "Iowan Old Style", Georgia, serif; min-height: 84px; transition: opacity .25s; }
+  .daily cite { display: block; color: var(--faint); font: 13px -apple-system, sans-serif; margin-top: 8px; }
+
+  /* Ask */
+  .bento .card.ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; background: radial-gradient(80% 120% at 0% 0%, rgba(91,140,255,0.14), transparent 60%), var(--panel); }
+  @media (max-width: 900px) { .bento .card.ask { grid-template-columns: 1fr; } }
+  .ask ul { margin: 6px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+  .ask li { padding: 4px 0 4px 22px; position: relative; }
+  .ask li::before { content: "•"; position: absolute; left: 6px; color: var(--blue); }
+  .ask .demo { margin-top: 0; }
+  .chat { min-height: 250px; }
+  .chat > * { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+  .chat > .in { opacity: 1; transform: none; }
+  .kbd { display: inline-block; font: 600 12px ui-monospace, monospace; border: 1px solid var(--line); background: rgba(255,255,255,.06); border-radius: 6px; padding: 2px 7px; color: var(--text); }
+
+  /* Pomodoro */
+  .pomo { display: flex; align-items: center; gap: 18px; }
+  .pomo .dial { width: 78px; height: 78px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: conic-gradient(var(--orange) var(--p, 0%), rgba(255,154,60,.18) 0); -webkit-mask: radial-gradient(circle, transparent 31px, #000 32px); mask: radial-gradient(circle, transparent 31px, #000 32px); }
+  .pomo .readout b { display: block; font: 650 26px/1.1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .pomo .readout small { color: var(--faint); }
+  .pomo button { margin-top: 8px; }
+
+  /* 8-ball */
+  .ballbox { display: grid; place-items: center; padding: 18px 0; }
+  .ball { width: 120px; height: 120px; border-radius: 50%; border: 0; cursor: pointer; position: relative;
+    background: radial-gradient(circle at 35% 28%, #555 0%, #1a1a1a 32%, #000 70%); box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+  .ball .win { position: absolute; inset: 30px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font: 800 30px -apple-system, sans-serif; transition: background .3s; }
+  .ball.answered .win { background: radial-gradient(circle, #1d2a6b, #0b1030); color: #cfe0ff; font: 700 10.5px/1.2 -apple-system, sans-serif; padding: 6px; text-align: center; }
+  .ball.shake { animation: shake .5s; }
+  @keyframes shake { 20% { transform: translateX(-7px) rotate(-6deg); } 40% { transform: translateX(6px) rotate(5deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  .ballbox small { color: var(--faint); margin-top: 12px; font-size: 13px; }
+
+  /* No-notch pill */
+  .mini { border-radius: 14px; overflow: hidden; height: 110px; position: relative; border: 1px solid var(--line);
+    background: radial-gradient(100% 120% at 15% 0%, #3b4a8c, transparent 60%), radial-gradient(100% 120% at 90% 20%, #8a3b6b, transparent 60%), #1a1424; }
+  .mini .bar { height: 26px; background: rgba(0,0,0,.25); }
+  .mini .pillx { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 76px; height: 18px; border-radius: 999px; background: #000; display: flex; gap: 9px; justify-content: center; align-items: center; }
+  .eye { width: 9px; height: 9px; border-radius: 50%; background: #fff; position: relative; }
+  .eye i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #000; left: 2.5px; top: 2.5px; }
+
+  /* Small tiles */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tile { border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); min-height: 190px; display: flex; flex-direction: column;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--t) 22%, transparent), transparent 70%), var(--panel); }
+  .tile h3 { margin: 0 0 6px; font-size: 17px; }
+  .tile p { margin: 0; color: var(--muted); font-size: 14px; }
+  .tile .x { margin-top: auto; padding-top: 16px; }
+  .drop { border: 1.5px dashed rgba(255,255,255,.25); border-radius: 12px; padding: 12px; text-align: center; color: var(--faint); font-size: 13px; }
+  .tile canvas { width: 100%; height: auto; aspect-ratio: 30 / 7; image-rendering: pixelated; display: block; }
+  .more { color: var(--faint); font-size: 15px; margin-top: 22px; text-align: center; }
+
   @media (prefers-reduced-motion: reduce) {
-    .eq i { animation: none; height: 8px; }
+    .eq i, .player.playing .bars i { animation: none; height: 8px; }
     .pill { transition: none; }
+    .chat > * { transition: none; }
   }
 </style>
 </head>
@@ -237,30 +343,84 @@
     <div class="wrap">
       <div class="kicker">Features</div>
       <h2>Everything, one hover away.</h2>
-      <p class="sub">Hover the notch to open it. When something is live, like music or a timer, it shows right beside the notch without getting in your way.</p>
+      <p class="sub">Hover the notch to open it. When something is live, like music or a timer, it shows right beside the notch without getting in your way. Go on, play with these.</p>
 
-      <div class="grid">
-        <div class="card"><span class="icon">🎵</span><h3>Now Playing</h3><p>Artwork, a seek bar and controls for whatever's playing: Spotify, Music or your browser. Video stays out of the way.</p></div>
-        <div class="card"><span class="icon">📅</span><h3>Calendar &amp; Reminders</h3><p>Your week at a glance, a countdown before meetings with a one-click Join, and reminders you can tick off.</p></div>
-        <div class="card"><span class="icon">⏱️</span><h3>Timers &amp; Pomodoro</h3><p>Coloured timers, work-and-rest series with 3-2-1 beeps, and focus sessions with a ring beside the notch.</p></div>
-        <div class="card"><span class="icon">📥</span><h3>Shelf</h3><p>Drop files, links or text on the notch to hold them, then drag them out or AirDrop them later.</p></div>
-        <div class="card"><span class="icon">📋</span><h3>Clipboard history</h3><p>Text and images you've copied, searchable. Press ⌥⌘V anywhere and paste with Return.</p></div>
-        <div class="card"><span class="icon">🎱</span><h3>Oracle</h3><p>Ask the 8-ball, and start each day with a quote and a Bible verse from the notch. Turn either off.</p></div>
-        <div class="card"><span class="icon">🐈</span><h3>A pet</h3><p>A cat, dog or fish that follows your cursor, sits when you stop and naps when you step away.</p></div>
-        <div class="card"><span class="icon">🎨</span><h3>Make it yours</h3><p>Black, frosted glass, colours, gradients or album-art tint. A floating pill on screens without a notch.</p></div>
-        <div class="card"><span class="icon">🎮</span><h3>And a little more</h3><p>Snake and a space shooter, notes, weather, a camera mirror, and volume, battery and headphone indicators.</p></div>
-      </div>
-    </div>
-  </section>
+      <div class="bento">
+        <div class="card s4" style="--dot:var(--green)">
+          <div class="head">
+            <div class="label">Now playing · Spotify · Music · browser</div>
+            <h3>Your music, right where you look.</h3>
+            <p>Artwork, a seek bar and controls for whatever's playing. Video stays out of the way.</p>
+          </div>
+          <div class="demo">
+            <div class="notchy">
+              <div class="player playing" id="player">
+                <div class="cover" id="cover"></div>
+                <div>
+                  <div class="title" id="songTitle">Midnight Static</div>
+                  <div class="artist" id="songArtist">Low Tide</div>
+                  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="seek"><span id="elapsed">1:12</span><div class="track"><div class="fill" id="fill"></div></div><span id="total">3:48</span></div>
+              <div class="controls">
+                <button class="plain" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M11 12 21 5v14zM2 12l9-7v14z"/></svg></button>
+                <button class="plain play" id="playBtn" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="playIcon"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+                <button class="plain" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M13 12 3 19V5zm9 0-9 7V5z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <section id="ask">
-    <div class="wrap">
-      <div class="grid">
-        <div class="card feature-ask">
-          <div>
-            <div class="kicker">Ask</div>
-            <h2 style="margin-top:8px">An assistant that lives in your notch.</h2>
-            <p style="color:var(--muted);margin:0">Press ⌥Space and ask. Use a model running on your own Mac through LM Studio, so nothing leaves your computer, or Claude and ChatGPT with your own key.</p>
+        <div class="card s2" style="--dot:var(--orange)">
+          <div class="head">
+            <div class="label">Calendar · Reminders</div>
+            <h3>Never late for the call.</h3>
+            <p>A countdown before meetings, with a one-click Join.</p>
+          </div>
+          <div class="demo">
+            <div class="notchy">
+              <div class="meeting">
+                <div><b>Design review</b><small>in <span class="cd" id="cd">4:59</span></small></div>
+                <button class="join" type="button">Join</button>
+              </div>
+              <div class="later">
+                <div><i style="--c:var(--blue)"></i>Lunch with Ama<span>13:00</span></div>
+                <div><i style="--c:#c77dff"></i>Gym<span>18:30</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card s2" style="--dot:var(--orange)">
+          <div class="head">
+            <div class="label">Pets</div>
+            <h3>A pet in your notch.</h3>
+            <p>It follows your cursor, sits when you stop and naps when you step away. Try it.</p>
+            <div class="seg" id="petSeg"><button class="on" data-pet="cat">Cat</button><button data-pet="dog">Dog</button><button data-pet="fish">Fish</button></div>
+          </div>
+          <div class="demo">
+            <div class="notchy petbox" id="petbox"><canvas id="petCanvas" width="16" height="12"></canvas><span class="z" id="petZ">z z</span></div>
+          </div>
+        </div>
+
+        <div class="card s4 daily" style="--dot:#ffd25a">
+          <div class="head">
+            <div class="label">Daily card</div>
+            <h3>Start the day with a good word.</h3>
+            <p>Once a day, a quote and a Bible verse open right inside the notch. Hide either one, or both.</p>
+            <div class="seg" id="dailySeg"><button class="on" data-k="quote">Quote of the day</button><button data-k="verse">Verse of the day</button></div>
+          </div>
+          <div class="demo" style="padding-top:6px;margin-top:0">
+            <blockquote id="dailyText">“The secret of getting ahead is getting started.”<cite>Mark Twain</cite></blockquote>
+          </div>
+        </div>
+
+        <div class="card s6 ask" id="ask" style="--dot:var(--blue)">
+          <div class="head" style="padding-bottom:24px">
+            <div class="label">Ask · <span class="kbd">⌥ Space</span></div>
+            <h2 style="margin-top:0">An assistant that lives in your notch.</h2>
+            <p style="color:var(--muted);margin:0 0 10px">Use a model running on your own Mac through LM Studio, so nothing leaves your computer, or Claude and ChatGPT with your own key.</p>
             <ul>
               <li>Searches the web, reads the sources and cites them</li>
               <li>Looks at your screen when you ask “what's this?”</li>
@@ -269,16 +429,62 @@
               <li>Its tools work inside LM Studio too</li>
             </ul>
           </div>
-          <div class="chat" aria-hidden="true">
-            <div class="q">What's new in the latest LM Studio?</div>
-            <div class="tool">✓ Searched the web</div>
-            <div class="tool" style="margin-top:0">✓ Read lmstudio.ai/changelog</div>
-            <div class="a"><b>LM Studio 0.4.31</b> is the newest release. It improves GPU offload for GGUF models and fixes tool use for MLX models on Mac.</div>
-            <div class="src">Sources: LM Studio Changelog</div>
+          <div class="demo">
+            <div class="chat notchy" id="chat" aria-hidden="true">
+              <div class="q">What's new in the latest LM Studio?</div>
+              <div class="tool">✓ Searched the web</div>
+              <div class="tool" style="margin-top:0">✓ Read lmstudio.ai/changelog</div>
+              <div class="a"><b>LM Studio 0.4.31</b> is the newest release. It improves GPU offload for GGUF models and fixes tool use for MLX models on Mac.</div>
+              <div class="src">Sources: LM Studio Changelog</div>
+            </div>
           </div>
         </div>
-        <div class="card"><span class="icon">🔒</span><h3>Private by default</h3><p>The local model, voice recognition and your history stay on your Mac. Cloud providers only see what you send them, with your own key.</p></div>
+
+        <div class="card s2" style="--dot:var(--orange)">
+          <div class="head">
+            <div class="label">Timers · Pomodoro</div>
+            <h3>Focus, with a ring.</h3>
+            <p>Coloured timers and work-and-rest series with 3-2-1 beeps.</p>
+          </div>
+          <div class="demo">
+            <div class="notchy pomo">
+              <div class="dial" id="dial"></div>
+              <div class="readout"><small>Focus</small><b id="pomoTime">25:00</b><button class="join" id="pomoBtn" type="button" style="background:var(--orange)">Start</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card s2" style="--dot:#c77dff">
+          <div class="head">
+            <div class="label">Oracle</div>
+            <h3>Ask the 8-ball.</h3>
+            <p>For the decisions that don't deserve a meeting.</p>
+          </div>
+          <div class="demo ballbox">
+            <button class="ball" id="ball" type="button" aria-label="Shake the 8-ball"><span class="win" id="ballWin">8</span></button>
+            <small>Think of a question, then tap</small>
+          </div>
+        </div>
+
+        <div class="card s2" style="--dot:#fff">
+          <div class="head">
+            <div class="label">Any display</div>
+            <h3>No notch? No problem.</h3>
+            <p>On other screens it becomes a floating pill in the menu bar. It's watching you.</p>
+          </div>
+          <div class="demo">
+            <div class="mini"><div class="bar"></div><div class="pillx"><span class="eye"><i></i></span><span class="eye"><i></i></span></div></div>
+          </div>
+        </div>
       </div>
+
+      <div class="tiles">
+        <div class="tile" style="--t:var(--blue)"><h3>Shelf</h3><p>Drop files, links or text on the notch. Drag them out or AirDrop them later.</p><div class="x"><div class="drop">Drop files here</div></div></div>
+        <div class="tile" style="--t:var(--green)"><h3>Clipboard history</h3><p>Everything you've copied, searchable. Paste with Return.</p><div class="x"><span class="kbd">⌥</span> <span class="kbd">⌘</span> <span class="kbd">V</span></div></div>
+        <div class="tile" style="--t:#ff6fa3"><h3>Games</h3><p>Snake and a space shooter, for the build that's taking forever.</p><div class="x"><canvas id="snake" width="30" height="7"></canvas></div></div>
+        <div class="tile" style="--t:#c77dff"><h3>Private on calls</h3><p>Hidden from screenshots and screen sharing, so your clipboard and chats stay yours.</p><div class="x"><span class="kbd">● Sharing screen</span></div></div>
+      </div>
+      <p class="more">Plus notes, weather, a camera mirror, themes, and volume, battery and headphone indicators.</p>
     </div>
   </section>
 
@@ -401,6 +607,163 @@
   }
   show(0);
   if (!reduce) setInterval(() => { scene = (scene + 1) % scenes.length; show(scene); }, 4200);
+
+  // ---------- Bento demos ----------
+  const $ = (id) => document.getElementById(id);
+  const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  // Music
+  const tracks = [
+    { t: "Midnight Static", a: "Low Tide", len: 228, c: "linear-gradient(135deg, #6a7cff, #232a6b)" },
+    { t: "Paper Lanterns", a: "June Avenue", len: 201, c: "linear-gradient(135deg, #ff9a3c, #b13b5f)" },
+    { t: "Slow Orbit", a: "The Quiet Hours", len: 254, c: "linear-gradient(135deg, #33d17a, #1b4a5c)" },
+  ];
+  let ti = 0, pos = 72, playing = !reduce;
+  const PAUSE = "M6 4h4v16H6zM14 4h4v16h-4z", PLAY = "M7 4v16l13-8z";
+  function renderTrack() {
+    const tr = tracks[ti];
+    $("songTitle").textContent = tr.t; $("songArtist").textContent = tr.a;
+    $("cover").style.setProperty("--cover", tr.c);
+    $("total").textContent = fmt(tr.len); $("elapsed").textContent = fmt(pos);
+    $("fill").style.width = (pos / tr.len * 100) + "%";
+    $("player").classList.toggle("playing", playing);
+    $("playIcon").innerHTML = `<path d="${playing ? PAUSE : PLAY}"/>`;
+  }
+  $("playBtn").onclick = () => { playing = !playing; renderTrack(); };
+  $("next").onclick = () => { ti = (ti + 1) % tracks.length; pos = 0; renderTrack(); };
+  $("prev").onclick = () => { if (pos > 3) pos = 0; else ti = (ti + tracks.length - 1) % tracks.length, pos = 0; renderTrack(); };
+  renderTrack();
+
+  // Calendar countdown, Pomodoro and music share one clock.
+  let meeting = 299, pomoLeft = 1500, pomoOn = false;
+  setInterval(() => {
+    if (playing) { pos++; if (pos >= tracks[ti].len) { ti = (ti + 1) % tracks.length; pos = 0; } renderTrack(); }
+    meeting = meeting > 0 ? meeting - 1 : 299; $("cd").textContent = fmt(meeting);
+    if (pomoOn && pomoLeft > 0) { pomoLeft--; renderPomo(); }
+  }, 1000);
+  function renderPomo() {
+    $("pomoTime").textContent = fmt(pomoLeft).padStart(5, "0");
+    $("dial").style.setProperty("--p", (100 - pomoLeft / 15) + "%");
+    $("pomoBtn").textContent = pomoOn ? "Pause" : (pomoLeft < 1500 ? "Resume" : "Start");
+  }
+  $("pomoBtn").onclick = () => { pomoOn = !pomoOn; renderPomo(); };
+  renderPomo();
+
+  // Daily card
+  const daily = {
+    quote: ["“The secret of getting ahead is getting started.”", "Mark Twain"],
+    verse: ["“This is the day that the Lord has made; let us rejoice and be glad in it.”", "Psalm 118:24 (ESV)"],
+  };
+  document.querySelectorAll("#dailySeg button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#dailySeg button").forEach((x) => x.classList.toggle("on", x === b));
+    const el = $("dailyText"); el.style.opacity = 0;
+    setTimeout(() => { const [t, c] = daily[b.dataset.k]; el.innerHTML = t + "<cite>" + c + "</cite>"; el.style.opacity = 1; }, 200);
+  });
+
+  // Ask: the conversation plays when it scrolls into view.
+  const chatItems = [...$("chat").children];
+  if (reduce || !("IntersectionObserver" in window)) chatItems.forEach((c) => c.classList.add("in"));
+  else new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    [0, 900, 1500, 2400, 3000].forEach((d, i) => setTimeout(() => chatItems[i].classList.add("in"), d));
+  }, { threshold: 0.4 }).observe($("chat"));
+  setTimeout(() => chatItems.forEach((c) => c.classList.add("in")), 9000);   // never leave it empty
+
+  // 8-ball, with the app's own answers.
+  const answers = ["Yes.", "Without a doubt.", "Count on it.", "The signs say yes.", "Most likely.", "It looks good.", "Go for it.",
+    "Ask again later.", "Hazy. Try again.", "Not clear yet.", "Sleep on it.",
+    "Doubtful.", "Not likely.", "Don't bet on it.", "No.", "Not this time."];
+  $("ball").onclick = () => {
+    const ball = $("ball");
+    ball.classList.remove("answered", "shake"); $("ballWin").textContent = "8";
+    void ball.offsetWidth; ball.classList.add("shake");
+    setTimeout(() => { ball.classList.add("answered"); $("ballWin").textContent = answers[Math.floor(Math.random() * answers.length)]; }, 520);
+  };
+
+  // Pets: the app's sprites and colours.
+  const pets = {
+    cat: { pal: { o: "#f2993f", w: "#faf2e6", k: "#1f1a1a" },
+      walk: [cat.walkA, cat.walkB], sit: cat.sit,
+      sleep: ["................","................","................","................","................","................","....oooooooo....","...ooooooooooo..","..oookkooooooo..","..oowwwwwwwwoo..","...oooooooooo...","................"] },
+    dog: { pal: { b: "#c79461", e: "#734d33", t: "#c79461", w: "#faf0e0", k: "#1a1414" },
+      walk: [
+        ["................","..........bb....","..........bbbb..","t.........bkbbb.","t.........bbbbbk",".t.......eebbbb.",".bbbbbbbbbebbb..","..bbbbbbbbbbbb..","..bbwwwwwwwwbb..","..b.b......b.b..","..b..b....b...b.","................"],
+        ["................","..........bb....","..........bbbb..","t.........bkbbb.","t.........bbbbbk",".t.......eebbbb.",".bbbbbbbbbebbb..","..bbbbbbbbbbbb..","..bbwwwwwwwwbb..","...b.b....b.b...","...b..b..b..b...","................"]],
+      sit: ["................","........bbbb....",".......ebbbbe...",".......ebkbke...","........bbbb....","........bkkb....",".......bbbbbb...","t......bwwwwb...","t......bwwwwb...",".tbbb..bbbbbb...","..bbbbbbb.bb....","................"],
+      sleep: ["................","................","................","................","................","................","....bbbbbbbb....","...bbbbbbbbbbe..","..bbbkkbbbbbbe..","..bbwwwwwwwwbb..","...bbbbbbbbbb...","................"] },
+    fish: { pal: { o: "#ff8529", f: "#e05c1a", w: "#faf7f2", k: "#141419", d: "#8c4014" },
+      walk: [
+        ["................",".......ff.......","....oooooooo....","f..ooowoooowoo..","ffooowwooowwooko","ffooowwooowwoooo","f..ooowoooowoo..","....oooooooo....",".......ff.......","................"],
+        ["................","........ff......","....oooooooo....",".f.ooowoooowoo..",".fooowwooowwooko",".fooowwooowwoooo",".f.ooowoooowoo..","....oooooooo....","........ff......","................"]],
+      sleep: ["................",".......ff.......","....oooooooo....","f..ooowoooowoo..","ffooowwooowwoodo","ffooowwooowwoooo","f..ooowoooowoo..","....oooooooo....",".......ff.......","................"] },
+  };
+  pets.fish.sit = pets.fish.walk[0];
+  let petKind = "cat", petX = 40, petFace = 1, targetX = null, lastMove = performance.now(), lastT = performance.now();
+  const pc = $("petCanvas"), pctx = pc.getContext("2d"), box = $("petbox"), SCALE = 4;
+  function drawPet(rows, pal) {
+    pc.width = 16; pc.height = rows.length;
+    pc.style.width = 16 * SCALE + "px"; pc.style.height = rows.length * SCALE + "px";
+    pctx.clearRect(0, 0, 16, rows.length);
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") { pctx.fillStyle = pal[ch]; pctx.fillRect(x, y, 1, 1); } }));
+  }
+  document.querySelectorAll("#petSeg button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#petSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    petKind = b.dataset.pet; lastMove = performance.now();
+  });
+  addEventListener("pointermove", (e) => {
+    const r = box.getBoundingClientRect();
+    if (e.clientY < r.top - 220 || e.clientY > r.bottom + 220) return;   // only when you're nearby
+    targetX = e.clientX - r.left - 8 * SCALE; lastMove = performance.now();
+  }, { passive: true });
+  function petTick(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const p = pets[petKind], maxX = box.clientWidth - 16 * SCALE - 8;
+    const goal = targetX == null ? petX : Math.max(8, Math.min(maxX, targetX));
+    const dx = goal - petX, asleep = now - lastMove > 6000, moving = Math.abs(dx) > 3 && !asleep;
+    if (moving) { petX += Math.sign(dx) * Math.min(Math.abs(dx), 70 * dt); petFace = Math.sign(dx); }
+    const rows = asleep ? p.sleep : moving || petKind === "fish" ? p.walk[Math.floor(now / (petKind === "fish" ? 300 : 150)) % 2] : p.sit;
+    drawPet(rows, p.pal);
+    const bob = petKind === "fish" && !asleep ? Math.sin(now / 400) * 4 : 0;
+    pc.style.left = petX + "px";
+    pc.style.bottom = (petKind === "fish" ? 34 : 14) + bob + "px";
+    pc.style.transform = petFace < 0 ? "scaleX(-1)" : "none";
+    box.classList.toggle("sleeping", asleep);
+    $("petZ").style.left = petX + 16 * SCALE - 6 + "px"; $("petZ").style.top = "14px";
+    requestAnimationFrame(petTick);
+  }
+  requestAnimationFrame(petTick);
+
+  // The pill's eyes follow you.
+  const pupils = document.querySelectorAll(".pillx .eye i");
+  addEventListener("pointermove", (e) => pupils.forEach((p) => {
+    const r = p.parentElement.getBoundingClientRect();
+    const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+    p.style.transform = `translate(${Math.cos(a) * 2.2}px, ${Math.sin(a) * 2.2}px)`;
+  }), { passive: true });
+
+  // A snake that plays itself.
+  const sn = $("snake"), sx = sn.getContext("2d"), W = 30, H = 7;
+  let snake = [[6, 3], [5, 3], [4, 3], [3, 3]], food = [20, 2], sd = [1, 0];
+  function snakeStep() {
+    const [hx, hy] = snake[0];
+    const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([x, y]) => !(x === -sd[0] && y === -sd[1]));
+    const wrap = ([x, y]) => [(x + W) % W, (y + H) % H];
+    const free = opts.filter(([x, y]) => { const n = wrap([hx + x, hy + y]); return !snake.some(([a, b]) => a === n[0] && b === n[1]); });
+    free.sort((a, b) => (Math.abs(hx + a[0] - food[0]) + Math.abs(hy + a[1] - food[1])) - (Math.abs(hx + b[0] - food[0]) + Math.abs(hy + b[1] - food[1])));
+    sd = free[0] || sd;
+    const head = wrap([hx + sd[0], hy + sd[1]]);
+    snake.unshift(head);
+    if (head[0] === food[0] && head[1] === food[1]) {
+      food = [Math.floor(Math.random() * W), Math.floor(Math.random() * H)];
+      if (snake.length > 12) snake = snake.slice(0, 4);
+    } else snake.pop();
+    sx.clearRect(0, 0, W, H);
+    sx.fillStyle = "#ffd25a"; sx.fillRect(food[0], food[1], 1, 1);
+    sx.fillStyle = "#ff6fa3"; snake.forEach(([x, y]) => sx.fillRect(x, y, 1, 1));
+  }
+  snakeStep();
+  if (!reduce) setInterval(snakeStep, 110);
 </script>
 </body>
 </html>
