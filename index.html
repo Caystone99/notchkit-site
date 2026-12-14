@@ -162,6 +162,16 @@
   .step h3 { margin: 0 0 6px; font-size: 17px; }
   .step p { margin: 0; color: var(--muted); font-size: 15px; }
   .note { color: var(--faint); font-size: 14px; margin-top: 18px; }
+  .terminal {
+    margin-top: 16px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  }
+  @media (max-width: 800px) { .terminal { grid-template-columns: 1fr; } }
+  .terminal h3 { margin: 0 0 6px; font-size: 17px; }
+  .terminal p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cmd { display: flex; align-items: center; gap: 10px; background: #000; border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 14px; min-width: 0; }
+  .cmd code { background: none; padding: 0; white-space: nowrap; overflow-x: auto; flex: 1; min-width: 0; color: #e6e6ea; }
+  .cmd button { flex: none; background: #fff; color: #000; border: 0; border-radius: 8px; padding: 7px 12px; font: 600 13px -apple-system, sans-serif; cursor: pointer; }
   code { font: 13.5px ui-monospace, "SF Mono", Menlo, monospace; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; }
 
   /* FAQ */
@@ -278,11 +288,22 @@
       <h2>Up and running in a minute.</h2>
       <p class="sub">Everything NotchKit needs is inside the app. There's nothing else to install.</p>
       <div class="steps">
-        <div class="step"><h3>Download</h3><p>Get <code>NotchKit.dmg</code> and open it.</p></div>
-        <div class="step"><h3>Drag to Applications</h3><p>Drag NotchKit onto the Applications folder, then open it from there.</p></div>
-        <div class="step"><h3>Allow it once</h3><p>The first time, macOS asks to confirm. Open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p></div>
+        <div class="step"><h3>Download</h3><p>Get <code>NotchKit.dmg</code>, open it and drag NotchKit onto the Applications folder.</p></div>
+        <div class="step"><h3>Open it once</h3><p>Open NotchKit from Applications. macOS says it couldn't verify it: click <b>Done</b> (not Move to Bin).</p></div>
+        <div class="step"><h3>Allow it</h3><p>Open <b>System Settings → Privacy &amp; Security</b>, scroll down to NotchKit and click <b>Open Anyway</b>. That's it, from now on it just opens.</p></div>
       </div>
-      <p class="note">NotchKit asks for other permissions (calendar, microphone, screen recording) only when you first use the feature that needs them.</p>
+
+      <div class="terminal">
+        <div>
+          <h3>Prefer Terminal?</h3>
+          <p>One line downloads NotchKit, puts it in Applications and opens it, with no confirmation needed.</p>
+        </div>
+        <div class="cmd">
+          <code id="cmd">curl -fsSL https://notch.caleblivingstone.xyz/install.sh | bash</code>
+          <button id="copy" type="button">Copy</button>
+        </div>
+      </div>
+      <p class="note">NotchKit isn't from the App Store, which is why macOS asks you to confirm it once. It asks for other permissions (calendar, microphone, screen recording) only when you first use the feature that needs them.</p>
     </div>
   </section>
 
@@ -291,7 +312,7 @@
       <div class="kicker">FAQ</div>
       <h2>Questions.</h2>
       <details><summary>Which Macs does it run on?</summary><p>Any Mac with Apple silicon (M1 or later) running macOS 14 Sonoma or later. On a screen without a notch, NotchKit draws a floating pill in the menu bar instead.</p></details>
-      <details><summary>Why does macOS ask me to confirm the first time?</summary><p>NotchKit is distributed directly from this site rather than the App Store. macOS asks you to confirm apps from the web the first time you open them. You only do it once.</p></details>
+      <details><summary>macOS says it “could not verify” NotchKit. Is it safe?</summary><p>That message appears for apps downloaded from the web that aren't from the App Store or notarized by Apple yet. Click <b>Done</b>, then <b>System Settings → Privacy &amp; Security → Open Anyway</b>. You only do it once. Or use the Terminal install, which skips it.</p></details>
       <details><summary>Do I need LM Studio for the assistant?</summary><p>Only if you want answers from a model running on your own Mac. Install LM Studio and download a model; NotchKit starts its server for you. You can also use Claude or ChatGPT with your own API key.</p></details>
       <details><summary>Does it work while I'm sharing my screen?</summary><p>NotchKit hides itself from screenshots and screen sharing, so your clipboard and chats stay private on calls.</p></details>
       <details><summary>Is it free?</summary><p>Yes, NotchKit is free to download and use.</p></details>
@@ -314,6 +335,12 @@
 </footer>
 
 <script>
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select it"; }
+    setTimeout(() => e.target.textContent = "Copy", 1800);
+  });
+
   // The demo pill: a pixel cat strolling, then music, then a timer.
   const cat = {
     walkA: ["................","...........o..o.","...........oooo.","o.........okook.","o.........oooooo",".o........oowoo.",".oooooooooooooo.","..oooooooooooo..","..oowwwwwwwwoo..","..o.o......o.o..","..o..o....o...o.","................"],
