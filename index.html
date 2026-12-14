@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchKit for Mac</title>
+<meta name="description" content="NotchKit turns your Mac's notch into a home for music, your calendar, timers, a shelf, your clipboard and a private AI assistant that can see, search and talk.">
+<meta property="og:title" content="NotchKit for Mac">
+<meta property="og:description" content="Your notch, alive. Music, calendar, timers, a shelf, your clipboard and a private AI assistant, right under the notch.">
+<meta property="og:image" content="https://notch.caleblivingstone.xyz/assets/icon-256.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root {
+    --bg: #050506;
+    --panel: #0e0f12;
+    --line: rgba(255,255,255,0.08);
+    --text: #f4f4f6;
+    --muted: rgba(244,244,246,0.62);
+    --faint: rgba(244,244,246,0.38);
+    --accent: #ffffff;
+    --orange: #ff9a3c;
+    --green: #33d17a;
+    --blue: #5b8cff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    background: rgba(5,5,6,0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav a:not(.cta) { display: none; } }
+
+  .button {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #000; text-decoration: none;
+    font-weight: 600; padding: 14px 24px; border-radius: 999px;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .button:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255,255,255,0.12); }
+  .button.small { padding: 8px 16px; font-size: 14px; }
+  .button svg { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero { text-align: center; padding-top: 84px; padding-bottom: 40px; }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 74px); line-height: 1.02; letter-spacing: -0.035em;
+    margin: 0 0 18px; font-weight: 750;
+  }
+  .hero p.lede { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; }
+  .hero .meta { color: var(--faint); font-size: 13px; margin-top: 14px; }
+
+  /* The demo screen with a live pill */
+  .screen {
+    position: relative; margin: 56px auto 0; max-width: 880px; aspect-ratio: 16 / 9;
+    border-radius: 26px; overflow: hidden; border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 20% 10%, #3b4a8c 0%, transparent 55%),
+      radial-gradient(120% 90% at 85% 25%, #8a3b6b 0%, transparent 55%),
+      radial-gradient(120% 120% at 50% 100%, #c9673a 0%, transparent 60%),
+      #1a1424;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+  }
+  .menubar {
+    position: absolute; inset: 0 0 auto 0; height: 34px;
+    background: rgba(0,0,0,0.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+    font-size: 12px; color: rgba(255,255,255,0.85);
+  }
+  .menubar .left span { margin-right: 16px; }
+  .menubar .left span:first-child { font-weight: 700; }
+  .pill {
+    position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    height: 24px; width: 92px; border-radius: 999px; background: #000;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 8px;
+    transition: width .5s cubic-bezier(.2,1.1,.4,1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  }
+  .pill canvas { display: block; }
+  .pill .slot { display: flex; align-items: center; }
+  .pill .m, .pill .t { display: none; }
+  .pill.music .m { display: flex; }
+  .pill.timer .t { display: block; }
+  .pill.music .art { display: block; }
+  .art { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #6a7cff, #b14bd8); }
+  .eq { display: flex; gap: 2px; align-items: center; height: 12px; }
+  .eq i { width: 2px; background: var(--green); border-radius: 2px; animation: eq 0.9s ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; } .eq i:nth-child(4) { animation-delay: -.15s; }
+  @keyframes eq { 0%,100% { height: 3px; } 50% { height: 12px; } }
+  .ring { width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(var(--orange) var(--p, 30%), rgba(255,154,60,0.25) 0); -webkit-mask: radial-gradient(circle, transparent 3.5px, #000 4px); mask: radial-gradient(circle, transparent 3.5px, #000 4px); }
+  .time { color: var(--orange); font: 600 10px/1 ui-monospace, "SF Mono", Menlo, monospace; }
+  .pill .mid { position: absolute; left: 50%; transform: translateX(-50%); }
+  .caption {
+    position: absolute; left: 0; right: 0; bottom: 22px; text-align: center;
+    color: rgba(255,255,255,0.8); font-size: 13px;
+  }
+
+  /* Sections */
+  section { padding: 90px 0 0; }
+  .kicker { color: var(--faint); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -0.03em; line-height: 1.08; margin: 10px 0 14px; }
+  p.sub { color: var(--muted); max-width: 640px; margin: 0 0 36px; font-size: 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; position: relative; overflow: hidden;
+  }
+  .card .icon { font-size: 22px; margin-bottom: 12px; display: block; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .feature-ask {
+    grid-column: span 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center;
+    background: radial-gradient(90% 120% at 0% 0%, rgba(91,140,255,0.16), transparent 60%), var(--panel);
+  }
+  @media (max-width: 900px) { .feature-ask { grid-column: span 2; grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .feature-ask { grid-column: span 1; } }
+  .feature-ask ul { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+  .feature-ask li { padding: 4px 0 4px 22px; position: relative; }
+  .feature-ask li::before { content: "•"; position: absolute; left: 6px; color: var(--blue); }
+  .chat {
+    background: #000; border-radius: 16px; border: 1px solid var(--line); padding: 16px; font-size: 13.5px;
+  }
+  .chat .q { margin-left: auto; width: fit-content; max-width: 85%; background: rgba(255,255,255,0.12); padding: 8px 12px; border-radius: 14px; }
+  .chat .tool { color: var(--faint); font-size: 12px; margin: 10px 0 2px; }
+  .chat .a { margin-top: 10px; color: rgba(255,255,255,0.88); }
+  .chat .a b { color: #fff; }
+  .chat .src { color: var(--faint); font-size: 12px; margin-top: 8px; }
+
+  /* Install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; color: #000; font-weight: 700; font-size: 14px; margin-bottom: 12px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .note { color: var(--faint); font-size: 14px; margin-top: 18px; }
+  code { font: 13.5px ui-monospace, "SF Mono", Menlo, monospace; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; }
+
+  /* FAQ */
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--faint); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 2px; font-size: 15px; }
+
+  /* Final call */
+  .final { text-align: center; padding-top: 110px; padding-bottom: 90px; }
+  .final img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 18px; }
+  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding: 28px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eq i { animation: none; height: 8px; }
+    .pill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="">NotchKit</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#ask">Assistant</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="button small cta" href="https://github.com/Caystone99/notchkit-site/releases/latest/download/NotchKit.dmg">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Your notch,<br>alive.</h1>
+    <p class="lede">NotchKit turns the notch on your Mac into a home for your music, calendar, timers, files and clipboard, with a private AI assistant that can search, see your screen and talk back.</p>
+    <a class="button" href="https://github.com/Caystone99/notchkit-site/releases/latest/download/NotchKit.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download for Mac
+    </a>
+    <div class="meta">Free · macOS 14 or later · Apple silicon</div>
+
+    <div class="screen" aria-hidden="true">
+      <div class="menubar">
+        <div class="left"><span></span><span>File</span><span>Edit</span><span>View</span></div>
+        <div>9:41</div>
+      </div>
+      <div class="pill" id="pill">
+        <div class="slot"><div class="art m"></div><div class="ring t" id="ring"></div></div>
+        <canvas id="pet" class="mid" width="48" height="24"></canvas>
+        <div class="slot"><div class="eq m"><i></i><i></i><i></i><i></i></div><div class="time t" id="time">4:59</div></div>
+      </div>
+      <div class="caption" id="caption">Your pet strolls along the notch while nothing's playing</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2>Everything, one hover away.</h2>
+      <p class="sub">Hover the notch to open it. When something is live, like music or a timer, it shows right beside the notch without getting in your way.</p>
+
+      <div class="grid">
+        <div class="card"><span class="icon">🎵</span><h3>Now Playing</h3><p>Artwork, a seek bar and controls for whatever's playing: Spotify, Music or your browser. Video stays out of the way.</p></div>
+        <div class="card"><span class="icon">📅</span><h3>Calendar &amp; Reminders</h3><p>Your week at a glance, a countdown before meetings with a one-click Join, and reminders you can tick off.</p></div>
+        <div class="card"><span class="icon">⏱️</span><h3>Timers &amp; Pomodoro</h3><p>Coloured timers, work-and-rest series with 3-2-1 beeps, and focus sessions with a ring beside the notch.</p></div>
+        <div class="card"><span class="icon">📥</span><h3>Shelf</h3><p>Drop files, links or text on the notch to hold them, then drag them out or AirDrop them later.</p></div>
+        <div class="card"><span class="icon">📋</span><h3>Clipboard history</h3><p>Text and images you've copied, searchable. Press ⌥⌘V anywhere and paste with Return.</p></div>
+        <div class="card"><span class="icon">🎱</span><h3>Oracle</h3><p>Ask the 8-ball, and start each day with a quote and a Bible verse from the notch. Turn either off.</p></div>
+        <div class="card"><span class="icon">🐈</span><h3>A pet</h3><p>A cat, dog or fish that follows your cursor, sits when you stop and naps when you step away.</p></div>
+        <div class="card"><span class="icon">🎨</span><h3>Make it yours</h3><p>Black, frosted glass, colours, gradients or album-art tint. A floating pill on screens without a notch.</p></div>
+        <div class="card"><span class="icon">🎮</span><h3>And a little more</h3><p>Snake and a space shooter, notes, weather, a camera mirror, and volume, battery and headphone indicators.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card feature-ask">
+          <div>
+            <div class="kicker">Ask</div>
+            <h2 style="margin-top:8px">An assistant that lives in your notch.</h2>
+            <p style="color:var(--muted);margin:0">Press ⌥Space and ask. Use a model running on your own Mac through LM Studio, so nothing leaves your computer, or Claude and ChatGPT with your own key.</p>
+            <ul>
+              <li>Searches the web, reads the sources and cites them</li>
+              <li>Looks at your screen when you ask “what's this?”</li>
+              <li>Voice mode: talk to it and it talks back</li>
+              <li>Attach images, PDFs and files</li>
+              <li>Its tools work inside LM Studio too</li>
+            </ul>
+          </div>
+          <div class="chat" aria-hidden="true">
+            <div class="q">What's new in the latest LM Studio?</div>
+            <div class="tool">✓ Searched the web</div>
+            <div class="tool" style="margin-top:0">✓ Read lmstudio.ai/changelog</div>
+            <div class="a"><b>LM Studio 0.4.31</b> is the newest release. It improves GPU offload for GGUF models and fixes tool use for MLX models on Mac.</div>
+            <div class="src">Sources: LM Studio Changelog</div>
+          </div>
+        </div>
+        <div class="card"><span class="icon">🔒</span><h3>Private by default</h3><p>The local model, voice recognition and your history stay on your Mac. Cloud providers only see what you send them, with your own key.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="kicker">Install</div>
+      <h2>Up and running in a minute.</h2>
+      <p class="sub">Everything NotchKit needs is inside the app. There's nothing else to install.</p>
+      <div class="steps">
+        <div class="step"><h3>Download</h3><p>Get <code>NotchKit.dmg</code> and open it.</p></div>
+        <div class="step"><h3>Drag to Applications</h3><p>Drag NotchKit onto the Applications folder, then open it from there.</p></div>
+        <div class="step"><h3>Allow it once</h3><p>The first time, macOS asks to confirm. Open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p></div>
+      </div>
+      <p class="note">NotchKit asks for other permissions (calendar, microphone, screen recording) only when you first use the feature that needs them.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="kicker">FAQ</div>
+      <h2>Questions.</h2>
+      <details><summary>Which Macs does it run on?</summary><p>Any Mac with Apple silicon (M1 or later) running macOS 14 Sonoma or later. On a screen without a notch, NotchKit draws a floating pill in the menu bar instead.</p></details>
+      <details><summary>Why does macOS ask me to confirm the first time?</summary><p>NotchKit is distributed directly from this site rather than the App Store. macOS asks you to confirm apps from the web the first time you open them. You only do it once.</p></details>
+      <details><summary>Do I need LM Studio for the assistant?</summary><p>Only if you want answers from a model running on your own Mac. Install LM Studio and download a model; NotchKit starts its server for you. You can also use Claude or ChatGPT with your own API key.</p></details>
+      <details><summary>Does it work while I'm sharing my screen?</summary><p>NotchKit hides itself from screenshots and screen sharing, so your clipboard and chats stay private on calls.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, NotchKit is free to download and use.</p></details>
+    </div>
+  </section>
+
+  <div class="wrap final">
+    <img src="assets/icon-256.png" alt="NotchKit icon">
+    <h2>Give your notch something to do.</h2>
+    <p class="sub" style="margin:0 auto 30px">Free for Mac. macOS 14 or later, Apple silicon.</p>
+    <a class="button" href="https://github.com/Caystone99/notchkit-site/releases/latest/download/NotchKit.dmg">Download NotchKit</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Caleb Livingstone</div>
+    <div><a href="https://caleblivingstone.xyz">caleblivingstone.xyz</a></div>
+  </div>
+</footer>
+
+<script>
+  // The demo pill: a pixel cat strolling, then music, then a timer.
+  const cat = {
+    walkA: ["................","...........o..o.","...........oooo.","o.........okook.","o.........oooooo",".o........oowoo.",".oooooooooooooo.","..oooooooooooo..","..oowwwwwwwwoo..","..o.o......o.o..","..o..o....o...o.","................"],
+    walkB: ["................","...........o..o.","...........oooo.","o.........okook.","o.........oooooo",".o........oowoo.",".oooooooooooooo.","..oooooooooooo..","..oowwwwwwwwoo..","...o.o....o.o...","...o..o..o..o...","................"],
+    sit:   ["................","........o..o....","........oooo....","........okok....","........oooo....","........owwo....",".......oooooo...","o......owwwwo...","o......owwwwo...",".oooo..oooooo...","..ooooooo.oo....","................"],
+  };
+  const colors = { o: "#f2993f", w: "#fbf2e6", k: "#1f1a1a" };
+  const pill = document.getElementById("pill");
+  const canvas = document.getElementById("pet");
+  const ctx = canvas.getContext("2d");
+  const caption = document.getElementById("caption");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let x = 0, dir = 1, mode = "pet", t0 = performance.now();
+  const px = 1.5;
+
+  function draw(rows, flip, offsetX) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    rows.forEach((row, y) => [...row].forEach((c, i) => {
+      if (c === ".") return;
+      ctx.fillStyle = colors[c];
+      const col = flip ? row.length - 1 - i : i;
+      ctx.fillRect(offsetX + col * px, 3 + y * px, px, px);
+    }));
+  }
+
+  function tick(now) {
+    if (mode === "pet") {
+      const range = canvas.width - 16 * px;
+      if (!reduce) { x += dir * 0.35; if (x > range || x < 0) { dir *= -1; x = Math.max(0, Math.min(range, x)); } }
+      const walking = !reduce && Math.floor(now / 600) % 5 !== 0;
+      draw(walking ? (Math.floor(now / 140) % 2 ? cat.walkA : cat.walkB) : cat.sit, dir < 0, x);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    if (mode === "timer") {
+      const left = Math.max(0, 299 - Math.floor((now - t0) / 1000));
+      document.getElementById("time").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+      document.getElementById("ring").style.setProperty("--p", (100 - left / 3) + "%");
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  const scenes = [
+    ["pet", 120, "Your pet strolls along the notch while nothing's playing"],
+    ["music", 170, "Music shows beside the notch, without getting in your way"],
+    ["timer", 150, "Timers keep counting where you can see them"],
+  ];
+  let scene = 0;
+  function show(i) {
+    const [m, w, text] = scenes[i];
+    mode = m; t0 = performance.now();
+    pill.className = "pill " + m;
+    pill.style.width = w + "px";
+    canvas.style.opacity = m === "pet" ? 1 : 0;
+    caption.textContent = text;
+  }
+  show(0);
+  if (!reduce) setInterval(() => { scene = (scene + 1) % scenes.length; show(scene); }, 4200);
+</script>
+</body>
+</html>
